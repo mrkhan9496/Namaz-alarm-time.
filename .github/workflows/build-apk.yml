@@ -28,7 +28,7 @@ jobs:
         run: rm -f local.properties
 
       - name: Build the APK
-        run: ./gradlew assembleDebug --stacktrace
+        run: chmod +x gradlew && ./gradlew assembleDebug --stacktrace
 
       - name: Save the APK for download
         uses: actions/upload-artifact@v4
