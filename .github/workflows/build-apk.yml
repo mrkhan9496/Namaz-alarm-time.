@@ -22,9 +22,8 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Set up Android SDK 34
-        uses: android-actions/setup-android@v3
-
+      # No setup-android step: the ubuntu runner already has the Android SDK,
+      # and setup-android v3 fails because the old 'tools' package no longer exists.
       - name: Remove this computer's SDK path (GitHub uses its own)
         run: rm -f local.properties
 
