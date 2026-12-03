@@ -76,6 +76,7 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
+}
 
 @Composable
 fun AppNav(vm: MainViewModel) {
