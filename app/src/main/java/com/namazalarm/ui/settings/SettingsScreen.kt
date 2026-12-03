@@ -70,7 +70,7 @@ fun SettingsScreen(vm: MainViewModel) {
 
         Section("Alarm defaults") {
             SettingRow("Vibration", "Vibrate when alarms ring") {
-                Switch(checked = settings.defaultVibration, onCheckedChange = { vm.updateSettings { it.copy(defaultVibration = it) } })
+                Switch(checked = settings.defaultVibration, onCheckedChange = { checked -> vm.updateSettings { it.copy(defaultVibration = checked) } })
             }
             Text("Default snooze: ${settings.defaultSnoozeMinutes} min", fontWeight = FontWeight.Medium)
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -81,7 +81,7 @@ fun SettingsScreen(vm: MainViewModel) {
             Text("Alarm volume: ${(settings.alarmVolume * 100).toInt()}%", fontWeight = FontWeight.Medium)
             Slider(
                 value = settings.alarmVolume,
-                onValueChange = { vm.updateSettings { it.copy(alarmVolume = it) } },
+                onValueChange = { v -> vm.updateSettings { it.copy(alarmVolume = v) } },
                 valueRange = 0.1f..1f
             )
             Text("Fade-in: ${settings.fadeInSeconds}s", fontWeight = FontWeight.Medium)
@@ -110,22 +110,22 @@ fun SettingsScreen(vm: MainViewModel) {
                 }
             }
             Text("Minute adjustments", fontWeight = FontWeight.Medium)
-            AdjustmentRow("Fajr", settings.fajrAdjustment) { vm.updateSettings { it.copy(fajrAdjustment = it) } }
-            AdjustmentRow("Dhuhr", settings.dhuhrAdjustment) { vm.updateSettings { it.copy(dhuhrAdjustment = it) } }
-            AdjustmentRow("Asr", settings.asrAdjustment) { vm.updateSettings { it.copy(asrAdjustment = it) } }
-            AdjustmentRow("Maghrib", settings.maghribAdjustment) { vm.updateSettings { it.copy(maghribAdjustment = it) } }
-            AdjustmentRow("Isha", settings.ishaAdjustment) { vm.updateSettings { it.copy(ishaAdjustment = it) } }
+            AdjustmentRow("Fajr", settings.fajrAdjustment) { newValue -> vm.updateSettings { it.copy(fajrAdjustment = newValue) } }
+            AdjustmentRow("Dhuhr", settings.dhuhrAdjustment) { newValue -> vm.updateSettings { it.copy(dhuhrAdjustment = newValue) } }
+            AdjustmentRow("Asr", settings.asrAdjustment) { newValue -> vm.updateSettings { it.copy(asrAdjustment = newValue) } }
+            AdjustmentRow("Maghrib", settings.maghribAdjustment) { newValue -> vm.updateSettings { it.copy(maghribAdjustment = newValue) } }
+            AdjustmentRow("Isha", settings.ishaAdjustment) { newValue -> vm.updateSettings { it.copy(ishaAdjustment = newValue) } }
         }
 
         Section("Notifications") {
             SettingRow("Notifications", "Allow prayer and alarm notifications") {
-                Switch(checked = settings.notificationsEnabled, onCheckedChange = { vm.updateSettings { it.copy(notificationsEnabled = it) } })
+                Switch(checked = settings.notificationsEnabled, onCheckedChange = { checked -> vm.updateSettings { it.copy(notificationsEnabled = checked) } })
             }
             SettingRow("Prayer notifications", null) {
-                Switch(checked = settings.prayerNotificationsEnabled, onCheckedChange = { vm.updateSettings { it.copy(prayerNotificationsEnabled = it) } })
+                Switch(checked = settings.prayerNotificationsEnabled, onCheckedChange = { checked -> vm.updateSettings { it.copy(prayerNotificationsEnabled = checked) } })
             }
             SettingRow("Alarm notifications", null) {
-                Switch(checked = settings.alarmNotificationsEnabled, onCheckedChange = { vm.updateSettings { it.copy(alarmNotificationsEnabled = it) } })
+                Switch(checked = settings.alarmNotificationsEnabled, onCheckedChange = { checked -> vm.updateSettings { it.copy(alarmNotificationsEnabled = checked) } })
             }
         }
 
