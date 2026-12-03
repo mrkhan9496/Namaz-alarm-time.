@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.NamazAlarm" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/deep_night</item>
+        <item name="android:statusBarColor">@color/deep_night</item>
+        <item name="android:navigationBarColor">@color/deep_night</item>
+    </style>
+    <style name="Theme.NamazAlarm.Ringing" parent="Theme.NamazAlarm">
+        <item name="android:windowShowWallpaper">false</item>
+    </style>
+</resources>
